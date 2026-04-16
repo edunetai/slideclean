@@ -302,11 +302,21 @@ def get_file_icon(ext: str) -> str:
 
 
 def main():
+    import base64
+    
+    with open("public/images/favicon.ico", "rb") as f:
+        favicon_b64 = base64.b64encode(f.read()).decode()
+    
     st.set_page_config(
         page_title="NotebookLM Watermark Remover",
         page_icon="🧹",
         layout="wide",
         initial_sidebar_state="expanded"
+    )
+
+    st.markdown(
+        f'<link rel="icon" href="data:image/x-icon;base64,{favicon_b64}" type="image/x-icon">',
+        unsafe_allow_html=True
     )
 
     st.markdown("""
